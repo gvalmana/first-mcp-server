@@ -93,9 +93,11 @@ server.tool(
   "fetch-summary-by-client-name",
   "Tool to fetch summary of a client by name",
   {
-    name: z.string().describe("The Client Name")
+    name: z.string().describe("The Client Name"),
+    fromDate: z.string().describe("The From Date").optional(),
+    toDate: z.string().describe("The To Date").optional()
   },
-  async ({ name }) => {
+  async ({ name, fromDate, toDate }) => {
     const clientsData = await getClientsId(name);
     if (clientsData.length === 0) {
       return {
@@ -107,7 +109,7 @@ server.tool(
         ],
       };
     }
-    const summaryData = await getClientsSummary(clientsData);
+    const summaryData = await getClientsSummary(clientsData, fromDate, toDate);
     return {
       content: [
         {
